@@ -269,12 +269,15 @@ def register(payload: RegisterRequest) -> AuthResponse:
 
 @app.post("/auth/login", response_model=AuthResponse)
 def login(payload: LoginRequest) -> AuthResponse:
-    username, password = validate_login_payload(payload)
+    login_identifier, password = validate_login_payload(payload)
+
+    if '@' in login_identifier:
+        login_identifier = normalize_email(login_identifier)
 
     user_dao = UserDAO()
     session_dao = UserSessionDAO()
     try:
-        user = user_dao.get_by_username(username)
+        user = user_dao.get_by_username_or_email(login_identifier)
         if user is None or not verify_password(password, user.password_hash):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,

@@ -45,6 +45,15 @@ class UserDAO(BaseDAO):
     def get_by_username(self, username: str) -> User | None:
         return self.session.query(User).filter(User.username == username).one_or_none()
 
+    def get_by_email(self, email: str) -> User | None:
+        return self.session.query(User).filter(User.email == email).one_or_none()
+
+    def get_by_username_or_email(self, identifier: str) -> User | None:
+        user = self.get_by_username(identifier)
+        if user is not None:
+            return user
+        return self.get_by_email(identifier)
+
     def delete(self, user: User) -> None:
         self.session.delete(user)
         self.commit()
