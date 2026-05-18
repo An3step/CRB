@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.python-version
+venv/
+*.env
+.env
+.env.*
+.backup
+# pipenv
+Pipfile.lock
+# Poetry
+poetry.lock
+# virtual environments
+.venv/
+venv/
+ENV/
+env/
+build/
+dist/
+
+# Node
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+npm-debug.log*
+.yarn/
+.yarnrc.yml
+.DS_Store
+
+# Vite
+dist/
+.vite/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Render
+# Keep render.yaml in repo so Render can deploy both frontend and backend services.
+
+# Logs and runtime files
+*.log
+*.sqlite
+*.db
+*.pid
+*.seed
+
+# Misc
+coverage/
+coverage.*
+.cache/
+*.orig
+*.rej
+*.bak
