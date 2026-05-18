@@ -2,6 +2,8 @@ import { useState, useRef, type ChangeEvent, type DragEvent } from 'react';
 import { Upload, File as FileIcon, X, CheckCircle, Loader2 } from 'lucide-react';
 import { ProcessingModal } from './ProcessingModal';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000';
+
 interface FileUploadProps {
   isAuthenticated: boolean;
 }
@@ -133,7 +135,7 @@ export function FileUpload({ isAuthenticated }: FileUploadProps) {
           headers['X-Chunk-Final'] = 'true';
         }
 
-        const response = await fetch('http://localhost:8000/process-file-chunk', {
+        const response = await fetch(`${API_BASE_URL}/process-file-chunk`, {
           method: 'POST',
           headers,
           body: chunkBlob,
